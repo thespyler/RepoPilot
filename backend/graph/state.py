@@ -1,19 +1,17 @@
-
-from typing import TypedDict
+from typing import TypedDict, NotRequired
 
 
 class RepoState(TypedDict):
+    # Input
+    repo_path: str
+    question: NotRequired[str]
 
-    # User's original question
-    question: str
+    # Repository processing
+    repository_context: NotRequired[str]
 
-    # Repository source code and file information
-    repository_context: str
+    # Agent outputs
+    analysis: NotRequired[str]
+    review_report: NotRequired[str]
 
-    # Output from individual agents
-    analysis: str
-    debugging_report: str
-    review_report: str
-
-    # Final consolidated response
-    final_response: str
+    # Synthesizer output
+    final_response: NotRequired[str]

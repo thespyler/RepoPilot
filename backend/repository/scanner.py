@@ -1,5 +1,16 @@
 
+import os
 from pathlib import Path
+
+
+SUPPORTED_EXTENSIONS = {
+    ".py", ".js", ".jsx", ".ts", ".tsx",
+    ".cpp", ".c", ".h", ".hpp",
+    ".java", ".go", ".rs", ".sql",
+    ".html", ".css", ".json", ".md",
+    ".yaml", ".yml", ".toml",
+}
+
 
 IGNORED_DIRECTORIES = {
     ".git",
@@ -13,10 +24,11 @@ IGNORED_DIRECTORIES = {
     "build",
 }
 
+
 IGNORED_FILES = {
-    ".env",
     ".DS_Store",
 }
+
 
 def scan_repository(repo_path: str) -> list[str]:
 
@@ -27,20 +39,40 @@ def scan_repository(repo_path: str) -> list[str]:
 
     files = []
 
-    for path in root.rglob("*"):
+    for current_root, directories, filenames in os.walk(
+        root,
+        followlinks=False
+    ):
 
-        if not path.is_file():
-            continue
+        current_path = Path(current_root)
 
-        relative_path = path.relative_to(root)
+        # Prune ignored directories before traversing them.
+        directories[:] = [
+            directory
+            for directory in directories
+            if directory not in IGNORED_DIRECTORIES
+            and not (current_path / directory).is_symlink()
+        ]
 
-        if any(part in IGNORED_DIRECTORIES
-               for part in relative_path.parts):
-            continue
+        for filename in filenames:
 
-        if path.name in IGNORED_FILES:
-            continue
+            file_path = current_path / filename
 
-        files.append(str(relative_path))
+            if file_path.is_symlink():
+                continue
+
+            if filename in IGNORED_FILES:
+                continue
+
+            # Exclude environment files.
+            if filename == ".env" or filename.startswith(".env."):
+                continue
+
+            if file_path.suffix.lower() not in SUPPORTED_EXTENSIONS:
+                continue
+
+            relative_path = file_path.relative_to(root)
+
+            files.append(relative_path.as_posix())
 
     return sorted(files)
