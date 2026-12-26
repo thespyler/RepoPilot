@@ -119,24 +119,24 @@ def build_repository_context(repo_path: str) -> str:
             f"{'=' * 60}\n"
         )
 
-        available_chars = min(
-            MAX_FILE_CHARS,
-            remaining - len(header)
-        )
+        header_budget = remaining - len(header)
 
-        if available_chars <= 0:
+        if header_budget <= 0:
             break
+
+        file_budget = min(MAX_FILE_CHARS, header_budget)
+
+        warning = "\n\n[WARNING: FILE CONTENT TRUNCATED]"
 
         original_length = len(content)
 
-        was_truncated = original_length > available_chars
+        if original_length > file_budget:
+            if file_budget <= len(warning):
+                break
 
-        if was_truncated:
-            content = (
-                content[:available_chars]
-                + "\n\n[WARNING: FILE CONTENT TRUNCATED]"
-            )
+            content_limit = file_budget - len(warning)
 
+            content = content[:content_limit] + warning
             truncated_files += 1
 
         entry = header + content

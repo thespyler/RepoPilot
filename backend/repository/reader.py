@@ -29,8 +29,6 @@ def read_file(repo_path: str, relative_path: str) -> str:
 
     target = target.resolve()
 
-    if not target.is_relative_to(root):
-        raise ValueError("Path traversal detected")
 
     if not target.is_relative_to(root):
         raise ValueError("Path traversal detected")

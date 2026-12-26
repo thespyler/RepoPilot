@@ -1,3 +1,4 @@
+from pathlib import Path
 
 import pytest
 
@@ -181,3 +182,23 @@ def test_scanner_skips_symlinks(tmp_path):
         pytest.skip("Symlinks are not supported")
 
     # Call your
+
+
+from unittest.mock import patch
+
+
+def test_scanner_skips_file_detected_as_symlink(tmp_path):
+    file_path = tmp_path / "linked.py"
+    file_path.write_text("print('test')", encoding="utf-8")
+
+    original_is_symlink = Path.is_symlink
+
+    def mock_is_symlink(path):
+        if path.name == "linked.py":
+            return True
+        return original_is_symlink(path)
+
+    with patch.object(Path, "is_symlink", mock_is_symlink):
+        files = scan_repository(str(tmp_path))
+
+    assert "linked.py" not in files
