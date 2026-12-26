@@ -6,7 +6,7 @@ from pydantic import BaseModel, Field
 
 from backend.ai_service import AIService
 from backend.graph.workflow import workflow
-
+from pydantic import BaseModel, Field
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -99,6 +99,10 @@ async def analyze_repository(request: AnalyzeRequest):
         analysis = result.get("analysis", "")
         review_report = result.get("review_report", "")
         final_response = result.get("final_response", "")
+
+        # Serialize Pydantic review results into JSON strings.
+        if isinstance(review_report, BaseModel):
+            review_report = review_report.model_dump_json()
 
         if not final_response:
             raise HTTPException(
