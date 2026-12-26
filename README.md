@@ -8,13 +8,13 @@ It uses AI agents and a graph-based workflow to understand repository structure 
 
 ## Features
 
-- **Repository Scanning:** Automatically scans project files while filtering ignored directories and unsupported files.
-- **Context Building:** Extracts relevant source code and builds repository context within configurable limits.
-- **AI-Powered Analysis:** Uses AI agents to understand code structure and identify potential problems.
-- **Automated Code Review:** Detects bugs, security vulnerabilities, performance issues, architectural weaknesses, and code quality concerns.
-- **Evidence Verification:** Independently checks reported code excerpts and line numbers against repository source files.
-- **Structured Reports:** Generates validated findings with severity, confidence, impact, and recommendations.
-- **Multi-Agent Workflow:** Coordinates analysis, review, and synthesis through LangGraph.
+**Repository Scanning:** Automatically scans project files while filtering ignored directories and unsupported files.
+ **Context Building:** Extracts relevant source code and builds repository context within configurable limits.
+ **AI-Powered Analysis:** Uses AI agents to understand code structure and identify potential problems.
+ **Automated Code Review:** Detects bugs, security vulnerabilities, performance issues, architectural weaknesses, and code quality concerns.
+ **Evidence Verification:** Independently checks reported code excerpts and line numbers against repository source files.
+ **Structured Reports:** Generates validated findings with severity, confidence, impact, and recommendations.
+ **Multi-Agent Workflow:** Coordinates analysis, review, and synthesis through LangGraph.
 
 ## Tech Stack
 
