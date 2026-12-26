@@ -8,13 +8,13 @@ It uses AI agents and a graph-based workflow to understand repository structure 
 
 ## Features
 
-- **Repository Scanning:** Automatically scans project files while filtering ignored directories and unsupported files.
-- **Context Building:** Extracts relevant source code and builds repository context within configurable limits.
-- **AI-Powered Analysis:** Uses AI agents to understand code structure and identify potential problems.
-- **Automated Code Review:** Detects bugs, security vulnerabilities, performance issues, architectural weaknesses, and code quality concerns.
-- **Evidence Verification:** Independently checks reported code excerpts and line numbers against repository source files.
-- **Structured Reports:** Generates validated findings with severity, confidence, impact, and recommendations.
-- **Multi-Agent Workflow:** Coordinates analysis, review, and synthesis through LangGraph.
+**Repository Scanning:** Automatically scans project files while filtering ignored directories and unsupported files.
+**Context Building:** Extracts relevant source code and builds repository context within configurable limits.
+**AI-Powered Analysis:** Uses AI agents to understand code structure and identify potential problems.
+**Automated Code Review:** Detects bugs, security vulnerabilities, performance issues, architectural weaknesses, and code quality concerns.
+**Evidence Verification:** Independently checks reported code excerpts and line numbers against repository source files.
+**Structured Reports:** Generates validated findings with severity, confidence, impact, and recommendations.
+**Multi-Agent Workflow:** Coordinates analysis, review, and synthesis through LangGraph.
 
 ## Tech Stack
 
@@ -167,5 +167,69 @@ Rather than relying entirely on AI-generated claims, it independently validates 
 GitHub: [@thespyler](https://github.com/thespyler)
 
 ---
+## 📋 Sample Code Review
 
+Here's an illustrative example of how RepoPilot identifies and reports a potential issue.
+
+### Example repository file
+
+`calculator.py`
+
+```python
+def divide(a, b):
+    return a / b
+
+def add(a, b):
+    return a + b
+```
+
+### Example review finding
+
+**Finding:** Missing division-by-zero validation
+
+| Attribute | Value |
+|---|---|
+| Finding ID | BUG-001 |
+| Category | Bug |
+| Severity | Medium |
+| Confidence | High |
+| Verification | Verified |
+
+**Description:** The `divide()` function performs division without checking whether the denominator is zero. This can result in a `ZeroDivisionError` during execution.
+
+**Code Evidence:**
+
+```python
+def divide(a, b):
+    return a / b
+```
+
+**Impact:** Calling the function with a zero denominator causes an exception, potentially interrupting application execution.
+
+**Recommendation:** Validate the denominator before performing division and raise a meaningful exception when it is zero.
+
+### Example structured output
+
+```json
+{
+  "finding_id": "BUG-001",
+  "title": "Missing division-by-zero validation",
+  "category": "bug",
+  "description": "The divide function does not validate its denominator.",
+  "file_evidence": {
+    "file_path": "calculator.py",
+    "line_start": 2,
+    "line_end": 2,
+    "code_excerpt": "    return a / b"
+  },
+  "severity": "medium",
+  "confidence": "high",
+  "verification_status": "requires_runtime_validation",
+  "evidence_verification": "verified",
+  "impact": "A zero denominator causes a ZeroDivisionError.",
+  "recommendation": "Validate the denominator before division."
+}
+```
+
+*Note: This is an illustrative example, not an actual RepoPilot execution result. Evidence verification confirms that the cited source exists; runtime validation is a separate process.*
 
