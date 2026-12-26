@@ -32,6 +32,9 @@ def read_file(repo_path: str, relative_path: str) -> str:
     if not target.is_relative_to(root):
         raise ValueError("Path traversal detected")
 
+    if not target.is_relative_to(root):
+        raise ValueError("Path traversal detected")
+
     if not target.is_file():
         raise ValueError("File does not exist")
 

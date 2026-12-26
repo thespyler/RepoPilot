@@ -1,4 +1,6 @@
 
+from textwrap import dedent
+
 from backend.ai_service import AIService
 
 
@@ -66,26 +68,37 @@ class SynthesizerAgent:
         review_report: str
     ) -> str:
 
+        if not isinstance(analysis, str):
+            raise TypeError("Analysis report must be a string")
+
+        if not isinstance(review_report, str):
+            raise TypeError("Review report must be a string")
+
         if not analysis.strip():
             raise ValueError("Analysis report cannot be empty")
 
         if not review_report.strip():
             raise ValueError("Review report cannot be empty")
 
-        prompt = f"""
-        {SYNTHESIZER_PROMPT}
+        prompt = dedent(f"""
+            {SYNTHESIZER_PROMPT}
 
-        ===== TECHNICAL ANALYSIS REPORT =====
+            ===== TECHNICAL ANALYSIS REPORT =====
 
-        {analysis}
+            {analysis}
 
-        ===== CODE REVIEW REPORT =====
+            ===== CODE REVIEW REPORT =====
 
-        {review_report}
+            {review_report}
 
-        ===== END OF INPUT REPORTS =====
+            ===== END OF INPUT REPORTS =====
 
-        Generate the consolidated engineering report.
-        """
+            Generate the consolidated engineering report.
+        """)
 
-        return await self.ai_service.generate_response(prompt)
+        response = await self.ai_service.generate_response(prompt)
+
+        if not isinstance(response, str) or not response.strip():
+            raise ValueError("AI returned an empty or invalid response")
+
+        return response.strip()

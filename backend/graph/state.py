@@ -1,4 +1,7 @@
+
 from typing import TypedDict, NotRequired
+
+from backend.agents.reviewer import ReviewResult
 
 
 class RepoState(TypedDict):
@@ -11,7 +14,7 @@ class RepoState(TypedDict):
 
     # Agent outputs
     analysis: NotRequired[str]
-    review_report: NotRequired[str]
+    review_report: NotRequired[ReviewResult]
 
     # Synthesizer output
     final_response: NotRequired[str]

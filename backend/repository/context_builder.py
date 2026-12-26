@@ -12,19 +12,18 @@ MAX_FILE_CHARS = 10000
 
 # Files that provide useful project-level context.
 ROOT_PRIORITY_FILES = {
-    "README.md": 1,
+    "readme.md": 1,
     "pyproject.toml": 2,
     "requirements.txt": 2,
-    "Pipfile": 2,
+    "pipfile": 2,
     "package.json": 2,
-    "Cargo.toml": 2,
+    "cargo.toml": 2,
     "go.mod": 2,
     "pom.xml": 2,
-    "Dockerfile": 2,
+    "dockerfile": 2,
     "docker-compose.yml": 2,
     "docker-compose.yaml": 2,
 }
-
 # Directory-based priorities.
 DIRECTORY_PRIORITIES = {
     "api": 3,
@@ -79,7 +78,8 @@ def get_file_priority(file_path: str) -> int:
 def build_repository_context(repo_path: str) -> str:
 
     files = scan_repository(repo_path)
-
+    if not files:
+        return ""
     # Process important files first.
     files.sort(
         key=lambda file: (

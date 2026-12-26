@@ -11,7 +11,20 @@ SUPPORTED_EXTENSIONS = {
     ".yaml", ".yml", ".toml",
 }
 
-
+SUPPORTED_EXTENSIONS.update({
+    ".vue",
+    ".svelte",
+    ".php",
+    ".rb",
+    ".sh",
+    ".bat",
+    ".ps1",
+    ".xml",
+    ".gradle",
+    ".graphql",
+    ".proto",
+    ".tf",
+})
 IGNORED_DIRECTORIES = {
     ".git",
     ".venv",
@@ -22,8 +35,13 @@ IGNORED_DIRECTORIES = {
     ".vscode",
     "dist",
     "build",
+    ".pytest_cache",
+    ".mypy_cache",
+    ".ruff_cache",
+    ".next",
+    "coverage",
+    "target",
 }
-
 
 IGNORED_FILES = {
     ".DS_Store",

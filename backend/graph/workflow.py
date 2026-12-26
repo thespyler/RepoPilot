@@ -5,7 +5,10 @@ from backend.graph.state import RepoState
 from backend.repository.context_builder import build_repository_context
 
 from backend.agents.analyst import AnalystAgent
-from backend.agents.reviewer import CodeReviewerAgent
+from backend.agents.reviewer import (
+    CodeReviewerAgent,
+    EvidenceVerifier,
+)
 from backend.agents.synthesizer import SynthesizerAgent
 
 
@@ -13,6 +16,7 @@ from backend.agents.synthesizer import SynthesizerAgent
 analyst = AnalystAgent()
 reviewer = CodeReviewerAgent()
 synthesizer = SynthesizerAgent()
+evidence_verifier = EvidenceVerifier()
 
 
 # Node 1: Build repository context
@@ -42,24 +46,34 @@ async def analyst_node(state: RepoState) -> dict:
     }
 
 
-# Node 3: Code review
+# Node 3: Code review + evidence verification
 async def reviewer_node(state: RepoState) -> dict:
 
     review = await reviewer.review(
-        state["repository_context"]
+        repository_context=state["repository_context"],
+        repo_path=state["repo_path"]
+    )
+
+    verified_review = evidence_verifier.verify(
+        review_result=review,
+        repository_context=state["repository_context"],
+        repo_path=state["repo_path"],
     )
 
     return {
-        "review_report": review
+        "review_report": verified_review
     }
 
 
 # Node 4: Consolidate reports
 async def synthesizer_node(state: RepoState) -> dict:
+    review_report = state["review_report"].model_dump_json(
+        indent=2
+    )
 
     final_report = await synthesizer.synthesize(
         analysis=state["analysis"],
-        review_report=state["review_report"]
+        review_report=review_report
     )
 
     return {
